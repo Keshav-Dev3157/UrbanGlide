@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 90" width="280" height="90">
+  <!-- Speed lines -->
+  <line x1="5" y1="28" x2="40" y2="28" stroke="#CC1A00" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <line x1="8" y1="36" x2="38" y2="36" stroke="#CC1A00" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <line x1="12" y1="44" x2="36" y2="44" stroke="#CC1A00" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- U letter -->
+  <text x="35" y="62" font-family="Arial Black, sans-serif" font-weight="900" font-size="52" fill="url(#grad)" letter-spacing="-2">UG</text>
+
+  <!-- Gradient def -->
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#CC1A00"/>
+      <stop offset="100%" style="stop-color:#E8450A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wordmark: Urban (red) Glide (orange) -->
+  <text x="115" y="42" font-family="Arial Black, sans-serif" font-weight="900" font-size="22" fill="#CC1A00" letter-spacing="-0.5">Urban</text>
+  <text x="115" y="66" font-family="Arial Black, sans-serif" font-weight="900" font-size="22" fill="#E8450A" letter-spacing="-0.5">Glide</text>
+
+  <!-- Truck icon (simple) -->
+  <rect x="235" y="38" width="30" height="18" rx="3" fill="#E8450A"/>
+  <rect x="255" y="30" width="10" height="12" rx="2" fill="#CC1A00"/>
+  <circle cx="242" cy="57" r="4" fill="#0D0D0D"/>
+  <circle cx="259" cy="57" r="4" fill="#0D0D0D"/>
+  <!-- Location pin -->
+  <circle cx="272" cy="18" r="5" fill="#E8450A"/>
+  <line x1="272" y1="23" x2="272" y2="32" stroke="#E8450A" stroke-width="2" stroke-dasharray="3,2"/>
+</svg>
