@@ -10,34 +10,6 @@ export default function Hero() {
     >
       <div className="section-container w-full relative z-10">
         
-        {/* Symbolic transit path pointing into the form (Desktop Only) */}
-        <div className="hidden xl:block absolute left-[45%] top-[20%] w-[350px] h-[200px] pointer-events-none z-0 opacity-80" aria-hidden="true">
-          <svg viewBox="0 0 350 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full text-brand-orange overflow-visible">
-            {/* The sweeping dashed path */}
-            <path d="M10,180 C120,180 180,40 330,40" stroke="currentColor" strokeWidth="2.5" strokeDasharray="8 8" strokeLinecap="round" opacity="0.3" className="animate-pulse" />
-            
-            {/* Airplane flying into the form */}
-            <g transform="translate(325, 30) rotate(20)">
-              <path d="M22 2L11 22L15 13L22 2Z" fill="currentColor" />
-              <path d="M22 2L2 11L11 15L22 2Z" fill="currentColor" opacity="0.8"/>
-            </g>
-
-            {/* Delivery Truck on the path */}
-            <g transform="translate(130, 95) rotate(-35)">
-              <rect x="0" y="8" width="24" height="14" rx="2" fill="currentColor" opacity="0.9"/>
-              <rect x="26" y="12" width="10" height="10" rx="2" fill="currentColor" />
-              <circle cx="8" cy="24" r="3" fill="#0D0D0D"/>
-              <circle cx="28" cy="24" r="3" fill="#0D0D0D"/>
-              <path d="M26 15h6" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-            </g>
-
-            {/* Small moving box */}
-            <g transform="translate(40, 165) rotate(-10)">
-              <rect x="0" y="0" width="12" height="12" rx="1" fill="currentColor" opacity="0.6"/>
-              <line x1="0" y1="4" x2="12" y2="4" stroke="white" strokeWidth="1" opacity="0.5"/>
-            </g>
-          </svg>
-        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
 

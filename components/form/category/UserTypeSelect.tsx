@@ -2,31 +2,31 @@
 
 import { useState } from 'react'
 
-interface Step1Props {
-  onSelect: (type: 'b2c' | 'b2b') => void
+interface UserTypeSelectProps {
+  onSelect: (type: 'individual' | 'business') => void
 }
 
 const options = [
   {
-    id: 'b2c' as const,
+    id: 'individual' as const,
     emoji: '🏠',
     title: 'Individual / Family',
-    desc: 'Home shifting, car transport, storage & more',
+    desc: 'Home shifting, courier, car transport & storage',
   },
   {
-    id: 'b2b' as const,
+    id: 'business' as const,
     emoji: '🏢',
     title: 'Business / Corporate',
     desc: 'Office moves, employee relocation, logistics',
   },
 ]
 
-export default function Step1Type({ onSelect }: Step1Props) {
-  const [selected, setSelected] = useState<'b2c' | 'b2b' | null>(null)
+export default function UserTypeSelect({ onSelect }: UserTypeSelectProps) {
+  const [selected, setSelected] = useState<'individual' | 'business' | null>(null)
 
-  const handleSelect = (type: 'b2c' | 'b2b') => {
-    setSelected(type)
-    setTimeout(() => onSelect(type), 180)
+  const handleSelect = (id: 'individual' | 'business') => {
+    setSelected(id)
+    setTimeout(() => onSelect(id), 180)
   }
 
   return (
@@ -39,7 +39,7 @@ export default function Step1Type({ onSelect }: Step1Props) {
         {options.map((opt) => (
           <button
             key={opt.id}
-            id={`step1-${opt.id}`}
+            id={`usertype-${opt.id}`}
             onClick={() => handleSelect(opt.id)}
             className={`relative flex flex-col items-center text-center gap-2 p-4 rounded-2xl border transition-all duration-200 cursor-pointer
               ${selected === opt.id
@@ -56,7 +56,7 @@ export default function Step1Type({ onSelect }: Step1Props) {
             {selected === opt.id && (
               <span className="absolute top-2 right-2 w-5 h-5 bg-brand-orange rounded-full flex items-center justify-center">
                 <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                  <path d="M2 5l2 2 4-4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M2 5l2 2 4-4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
             )}
