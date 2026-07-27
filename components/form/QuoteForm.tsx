@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { QuoteFormData, buildMessage, openWhatsApp } from './whatsapp'
 import ProgressBar from './ProgressBar'
+import Icon from '@/components/Icon'
 
 // Category selectors
 import UserTypeSelect from './category/UserTypeSelect'
@@ -302,10 +303,10 @@ export default function QuoteForm() {
             onBack={back}
             title={
               formData.pmType === 'house'
-                ? '🏠 House Shifting — Pickup & Drop'
+                ? 'House Shifting — Pickup & Drop'
                 : formData.pmType === 'office'
-                ? '🏢 Office Shifting — Pickup & Drop'
-                : '🚗 Vehicle Transport — Pickup & Drop'
+                ? 'Office Shifting — Pickup & Drop'
+                : 'Vehicle Transport — Pickup & Drop'
             }
             subtitle="Fill in the pickup and drop details"
             showFloorLift={formData.pmType !== 'vehicle'}
@@ -440,7 +441,7 @@ export default function QuoteForm() {
             onChange={update}
             onNext={() => go('biz-office-details')}
             onBack={back}
-            title="🏢 Office Shifting — Pickup & Drop"
+            title="Office Shifting — Pickup & Drop"
             subtitle="Enter your office pickup and drop addresses"
           />
         )}
@@ -543,7 +544,7 @@ export default function QuoteForm() {
         {/* ── Storage placeholder ── */}
         {screen === 'storage-placeholder' && (
           <div className="space-y-5 text-center py-4">
-            <span className="text-5xl">🏪</span>
+            <span className="flex justify-center"><Icon name="store" className="w-12 h-12 text-brand-orange" /></span>
             <div>
               <h3 className="text-lg font-bold text-brand-ink font-heading">Storage — Coming Soon!</h3>
               <p className="text-sm text-brand-grey-mid mt-1">

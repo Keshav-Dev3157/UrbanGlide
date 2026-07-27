@@ -1,6 +1,7 @@
 'use client'
 
 import { QuoteFormData } from '../whatsapp'
+import Icon, { IconName } from '@/components/Icon'
 
 interface CourierSpecialReqProps {
   data: QuoteFormData
@@ -9,9 +10,9 @@ interface CourierSpecialReqProps {
   onBack: () => void
 }
 
-const requirements = [
-  { id: 'fragile', label: 'Fragile Item', icon: '🫙', desc: 'Special handling and extra padding for delicate shipments' },
-  { id: 'insurance', label: 'Insurance Needed', icon: '🛡️', desc: 'Coverage for your parcel value during transit' },
+const requirements: { id: string; label: string; icon: IconName; desc: string }[] = [
+  { id: 'fragile', label: 'Fragile Item', icon: 'box', desc: 'Special handling and extra padding for delicate shipments' },
+  { id: 'insurance', label: 'Insurance Needed', icon: 'shield', desc: 'Coverage for your parcel value during transit' },
 ]
 
 export default function CourierSpecialReq({ data, onChange, onNext, onBack }: CourierSpecialReqProps) {
@@ -47,7 +48,7 @@ export default function CourierSpecialReq({ data, onChange, onNext, onBack }: Co
                   : 'border-gray-200 bg-white hover:border-brand-orange/40'
                 }`}
             >
-              <span className="text-2xl shrink-0 mt-0.5">{req.icon}</span>
+              <span className="text-2xl shrink-0 mt-0.5"><Icon name={req.icon} className="w-6 h-6 text-brand-orange" /></span>
               <div className="flex-1 min-w-0">
                 <span className={`font-bold text-sm block ${isSelected ? 'text-brand-orange' : 'text-brand-ink'}`}>
                   {req.label}

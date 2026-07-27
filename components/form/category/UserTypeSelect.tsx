@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Icon, { IconName } from '@/components/Icon'
 
 interface UserTypeSelectProps {
   onSelect: (type: 'individual' | 'business') => void
@@ -9,13 +10,13 @@ interface UserTypeSelectProps {
 const options = [
   {
     id: 'individual' as const,
-    emoji: '🏠',
+    icon: 'home' as IconName,
     title: 'Individual / Family',
     desc: 'Home shifting, courier, car transport & storage',
   },
   {
     id: 'business' as const,
-    emoji: '🏢',
+    icon: 'building' as IconName,
     title: 'Business / Corporate',
     desc: 'Office moves, employee relocation, logistics',
   },
@@ -48,7 +49,7 @@ export default function UserTypeSelect({ onSelect }: UserTypeSelectProps) {
               }`}
             aria-pressed={selected === opt.id}
           >
-            <span className="text-3xl">{opt.emoji}</span>
+            <Icon name={opt.icon} className="w-7 h-7 text-brand-orange" />
             <span className={`font-bold text-sm leading-tight font-heading ${selected === opt.id ? 'text-brand-orange' : 'text-brand-ink'}`}>
               {opt.title}
             </span>

@@ -27,7 +27,7 @@ export default function CourierAddressStep({
     <div className="space-y-5">
       <div>
         <h3 className="text-lg font-bold text-brand-ink font-heading">
-          {isIntl ? '✈️ International Shipment Details' : '📦 Shipment Details'}
+          {isIntl ? 'International Shipment Details' : 'Shipment Details'}
         </h3>
         <p className="text-sm text-brand-grey-mid mt-0.5">
           {isIntl ? 'Enter origin and destination details' : 'Where is your parcel going?'}

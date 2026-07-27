@@ -2,9 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Google Fonts Import ─── */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap');
-
 /* ─── CSS Custom Properties ─── */
 :root {
   --brand-orange: #E8450A;
@@ -15,8 +12,9 @@
   --brand-grey-mid: #6B6B6B;
   --brand-grey-light: #F5F5F5;
   --brand-grey-border: #E5E5E5;
-  --font-heading: 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
+  /* Fonts loaded via next/font (see app/layout.tsx); variables injected on <html> */
+  --font-heading: var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif;
+  --font-body: var(--font-dm-sans), 'DM Sans', sans-serif;
 
   /* accent-color for brand-consistent form controls */
   accent-color: var(--brand-orange);
@@ -207,4 +205,72 @@ select {
   background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
   transform: skewX(-20deg);
   animation: shimmer 3s infinite;
+}
+
+/* ─── Placeholder slots (awaiting REAL data — remove before launch) ─── */
+/* Intentional, on-brand empty states so the client can see exactly where
+   real Google reviews, testimonials and client logos will be added. */
+.ph-slot {
+  position: relative;
+  border: 1.5px dashed rgba(232, 69, 10, 0.4);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(232, 69, 10, 0.025),
+      rgba(232, 69, 10, 0.025) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    #ffffff;
+  border-radius: 1rem;
+}
+.ph-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-orange);
+  background: var(--brand-orange-light);
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+}
+.ph-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--brand-orange);
+  box-shadow: 0 0 0 3px rgba(232, 69, 10, 0.18);
+}
+
+/* Respect reduced-motion: disable non-essential animation */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ─── Accessibility: visible keyboard focus (quality floor) ─── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid rgba(232, 69, 10, 0.55);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ─── Anchor offset so the fixed header never covers section tops ─── */
+section[id],
+[id='quote-form'] {
+  scroll-margin-top: 6rem;
 }

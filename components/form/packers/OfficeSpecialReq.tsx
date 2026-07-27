@@ -1,6 +1,7 @@
 'use client'
 
 import { QuoteFormData, CityType } from '../whatsapp'
+import Icon, { IconName } from '@/components/Icon'
 
 interface OfficeSpecialReqProps {
   data: QuoteFormData
@@ -11,12 +12,12 @@ interface OfficeSpecialReqProps {
 }
 
 export default function OfficeSpecialReq({ data, onChange, onNext, onBack, cityType }: OfficeSpecialReqProps) {
-  const requirements = [
-    { id: '3-layer-packing', label: '3 Layer Packing', icon: '📦', desc: 'Triple-layer protection for fragile equipment' },
-    { id: 'dismantle-assemble', label: 'Dismantle & Assemble', icon: '🔧', desc: 'We dismantle and reassemble furniture & workstations' },
-    { id: 'ac-tv-install', label: 'AC / TV Installation', icon: '📺', desc: 'Uninstall at source and install at destination' },
+  const requirements: { id: string; label: string; icon: IconName; desc: string }[] = [
+    { id: '3-layer-packing', label: '3 Layer Packing', icon: 'box', desc: 'Triple-layer protection for fragile equipment' },
+    { id: 'dismantle-assemble', label: 'Dismantle & Assemble', icon: 'box', desc: 'We dismantle and reassemble furniture & workstations' },
+    { id: 'ac-tv-install', label: 'AC / TV Installation', icon: 'box', desc: 'Uninstall at source and install at destination' },
     ...(cityType === 'outside'
-      ? [{ id: 'insurance', label: 'Insurance Needed', icon: '🛡️', desc: 'Coverage for office equipment during transit' }]
+      ? [{ id: 'insurance', label: 'Insurance Needed', icon: 'shield' as IconName, desc: 'Coverage for office equipment during transit' }]
       : []
     ),
   ]
@@ -53,7 +54,7 @@ export default function OfficeSpecialReq({ data, onChange, onNext, onBack, cityT
                   : 'border-gray-200 bg-white hover:border-brand-orange/40'
                 }`}
             >
-              <span className="text-2xl shrink-0 mt-0.5">{req.icon}</span>
+              <span className="text-2xl shrink-0 mt-0.5"><Icon name={req.icon} className="w-6 h-6 text-brand-orange" /></span>
               <div className="flex-1 min-w-0">
                 <span className={`font-bold text-sm block ${isSelected ? 'text-brand-orange' : 'text-brand-ink'}`}>
                   {req.label}

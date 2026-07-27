@@ -34,7 +34,7 @@ export default function MidCTA() {
           Get My Free Quote on WhatsApp →
         </button>
         <p className="text-xs text-white/30 mt-4">
-          +91 90224 95243 · Pune · Mumbai · Pan-India
+          +91 90224 95243 · Serving all major cities across India
         </p>
       </div>
     </section>

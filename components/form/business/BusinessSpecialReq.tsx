@@ -1,6 +1,7 @@
 'use client'
 
 import { QuoteFormData } from '../whatsapp'
+import Icon, { IconName } from '@/components/Icon'
 
 interface BusinessSpecialReqProps {
   data: QuoteFormData
@@ -9,12 +10,12 @@ interface BusinessSpecialReqProps {
   onBack: () => void
 }
 
-const requirements = [
-  { id: '3-layer-packing', label: '3 Layer Packing', icon: '📦', desc: 'Triple-layer protection for office equipment' },
-  { id: 'dismantle-assemble', label: 'Dismantle & Assemble', icon: '🔧', desc: 'Workstations, furniture & fixtures' },
-  { id: 'ac-tv-install', label: 'AC / TV Installation', icon: '📺', desc: 'Uninstall at source and reinstall at destination' },
-  { id: 'insurance', label: 'Insurance Needed', icon: '🛡️', desc: 'Coverage for office assets during transit' },
-  { id: 'data-security', label: 'IT / Data Security', icon: '🔒', desc: 'Secure handling of servers, computers & hard drives' },
+const requirements: { id: string; label: string; icon: IconName; desc: string }[] = [
+  { id: '3-layer-packing', label: '3 Layer Packing', icon: 'box', desc: 'Triple-layer protection for office equipment' },
+  { id: 'dismantle-assemble', label: 'Dismantle & Assemble', icon: 'box', desc: 'Workstations, furniture & fixtures' },
+  { id: 'ac-tv-install', label: 'AC / TV Installation', icon: 'box', desc: 'Uninstall at source and reinstall at destination' },
+  { id: 'insurance', label: 'Insurance Needed', icon: 'shield', desc: 'Coverage for office assets during transit' },
+  { id: 'data-security', label: 'IT / Data Security', icon: 'shield', desc: 'Secure handling of servers, computers & hard drives' },
 ]
 
 export default function BusinessSpecialReq({ data, onChange, onNext, onBack }: BusinessSpecialReqProps) {
@@ -50,7 +51,7 @@ export default function BusinessSpecialReq({ data, onChange, onNext, onBack }: B
                   : 'border-gray-200 bg-white hover:border-brand-orange/40'
                 }`}
             >
-              <span className="text-2xl shrink-0 mt-0.5">{req.icon}</span>
+              <span className="text-2xl shrink-0 mt-0.5"><Icon name={req.icon} className="w-6 h-6 text-brand-orange" /></span>
               <div className="flex-1 min-w-0">
                 <span className={`font-bold text-sm block ${isSelected ? 'text-brand-orange' : 'text-brand-ink'}`}>
                   {req.label}

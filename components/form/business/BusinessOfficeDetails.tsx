@@ -2,6 +2,7 @@
 
 import { QuoteFormData } from '../whatsapp'
 import ItemListBuilder from '../shared/ItemListBuilder'
+import Icon, { IconName } from '@/components/Icon'
 
 interface BusinessOfficeDetailsProps {
   data: QuoteFormData
@@ -10,11 +11,11 @@ interface BusinessOfficeDetailsProps {
   onBack: () => void
 }
 
-const sizeOptions = [
-  { id: 'small', label: 'Small', sub: '< 500 sq ft', icon: '🪑' },
-  { id: 'medium', label: 'Medium', sub: '500–1,500 sq ft', icon: '🏢' },
-  { id: 'large', label: 'Large', sub: '1,500–3,000 sq ft', icon: '🏬' },
-  { id: 'xlarge', label: 'Very Large', sub: '3,000+ sq ft', icon: '🏙️' },
+const sizeOptions: { id: string; label: string; sub: string; icon: IconName }[] = [
+  { id: 'small', label: 'Small', sub: '< 500 sq ft', icon: 'building' },
+  { id: 'medium', label: 'Medium', sub: '500–1,500 sq ft', icon: 'building' },
+  { id: 'large', label: 'Large', sub: '1,500–3,000 sq ft', icon: 'building' },
+  { id: 'xlarge', label: 'Very Large', sub: '3,000+ sq ft', icon: 'building' },
 ]
 
 export default function BusinessOfficeDetails({ data, onChange, onNext, onBack }: BusinessOfficeDetailsProps) {

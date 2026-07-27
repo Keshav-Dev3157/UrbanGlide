@@ -40,8 +40,8 @@ export default function VehicleStep({ data, onChange, onNext, onBack }: VehicleS
         </p>
         <div className="grid grid-cols-2 gap-3">
           {[
-            { value: 'Yes', emoji: '✅', label: 'Yes, I have insurance' },
-            { value: 'No', emoji: '❌', label: 'No insurance' },
+            { value: 'Yes', label: 'Yes, I have insurance' },
+            { value: 'No', label: 'No insurance' },
           ].map((opt) => (
             <button
               key={opt.value}
@@ -54,7 +54,6 @@ export default function VehicleStep({ data, onChange, onNext, onBack }: VehicleS
                   : 'border-gray-200 bg-white text-brand-grey-mid hover:border-brand-orange/50'
                 }`}
             >
-              <span className="text-2xl">{opt.emoji}</span>
               <span className="text-center leading-tight text-xs">{opt.label}</span>
             </button>
           ))}

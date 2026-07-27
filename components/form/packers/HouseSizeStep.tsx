@@ -2,6 +2,7 @@
 
 import { QuoteFormData } from '../whatsapp'
 import ItemListBuilder from '../shared/ItemListBuilder'
+import Icon, { IconName } from '@/components/Icon'
 
 interface HouseSizeStepProps {
   data: QuoteFormData
@@ -10,13 +11,13 @@ interface HouseSizeStepProps {
   onBack: () => void
 }
 
-const sizeOptions = [
-  { id: '1bhk', label: '1 BHK', icon: '🛏️' },
-  { id: '2bhk', label: '2 BHK', icon: '🛏️🛏️' },
-  { id: '3bhk', label: '3 BHK', icon: '🏠' },
-  { id: '4bhk', label: '4 BHK', icon: '🏡' },
-  { id: '4bhk+', label: '4+ BHK', icon: '🏰' },
-  { id: 'studio', label: 'Studio', icon: '🪑' },
+const sizeOptions: { id: string; label: string; icon: IconName }[] = [
+  { id: '1bhk', label: '1 BHK', icon: 'home' },
+  { id: '2bhk', label: '2 BHK', icon: 'home' },
+  { id: '3bhk', label: '3 BHK', icon: 'home' },
+  { id: '4bhk', label: '4 BHK', icon: 'home' },
+  { id: '4bhk+', label: '4+ BHK', icon: 'home' },
+  { id: 'studio', label: 'Studio', icon: 'home' },
 ]
 
 export default function HouseSizeStep({ data, onChange, onNext, onBack }: HouseSizeStepProps) {
@@ -45,7 +46,7 @@ export default function HouseSizeStep({ data, onChange, onNext, onBack }: HouseS
                   : 'border-gray-200 bg-white text-brand-ink hover:border-brand-orange/50'
                 }`}
             >
-              <span className="text-xl">{opt.icon}</span>
+              <span className="text-xl"><Icon name={opt.icon} className="w-5 h-5 text-brand-orange" /></span>
               {opt.label}
             </button>
           ))}

@@ -1,6 +1,7 @@
 'use client'
 
 import { QuoteFormData, CourierType } from '../whatsapp'
+import Icon, { IconName } from '@/components/Icon'
 
 interface MaterialStepProps {
   data: QuoteFormData
@@ -10,22 +11,22 @@ interface MaterialStepProps {
   courierType: CourierType
 }
 
-const domesticMaterials = [
-  { id: 'food', label: 'Food', icon: '🍱' },
-  { id: 'cosmetics', label: 'Cosmetics', icon: '💄' },
-  { id: 'electronics', label: 'Electronics', icon: '📱' },
-  { id: 'medicine', label: 'Medicine', icon: '💊' },
-  { id: 'other', label: 'Other', icon: '📦' },
+const domesticMaterials: { id: string; label: string; icon: IconName }[] = [
+  { id: 'food', label: 'Food', icon: 'box' },
+  { id: 'cosmetics', label: 'Cosmetics', icon: 'box' },
+  { id: 'electronics', label: 'Electronics', icon: 'box' },
+  { id: 'medicine', label: 'Medicine', icon: 'shield' },
+  { id: 'other', label: 'Other', icon: 'box' },
 ]
 
-const internationalMaterials = [
-  { id: 'clothes', label: 'Clothes', icon: '👕' },
-  { id: 'personal-docs', label: 'Personal Documents', icon: '📄' },
-  { id: 'books', label: 'Books', icon: '📚' },
-  { id: 'cosmetics', label: 'Cosmetics', icon: '💄' },
-  { id: 'electronics', label: 'Electronics (no loose lithium)', icon: '📱' },
-  { id: 'medicine', label: 'Medicine (with approval)', icon: '💊' },
-  { id: 'other', label: 'Other', icon: '📦' },
+const internationalMaterials: { id: string; label: string; icon: IconName }[] = [
+  { id: 'clothes', label: 'Clothes', icon: 'box' },
+  { id: 'personal-docs', label: 'Personal Documents', icon: 'clipboard' },
+  { id: 'books', label: 'Books', icon: 'clipboard' },
+  { id: 'cosmetics', label: 'Cosmetics', icon: 'box' },
+  { id: 'electronics', label: 'Electronics (no loose lithium)', icon: 'box' },
+  { id: 'medicine', label: 'Medicine (with approval)', icon: 'shield' },
+  { id: 'other', label: 'Other', icon: 'box' },
 ]
 
 export default function MaterialStep({ data, onChange, onNext, onBack, courierType }: MaterialStepProps) {
@@ -53,7 +54,7 @@ export default function MaterialStep({ data, onChange, onNext, onBack, courierTy
                 : 'border-gray-200 bg-white text-brand-ink hover:border-brand-orange/50'
               }`}
           >
-            <span className="text-xl shrink-0">{mat.icon}</span>
+            <span className="text-xl shrink-0"><Icon name={mat.icon} className="w-5 h-5 text-brand-orange" /></span>
             <span className="leading-tight">{mat.label}</span>
           </button>
         ))}
@@ -77,13 +78,13 @@ export default function MaterialStep({ data, onChange, onNext, onBack, courierTy
 
       {courierType === 'international' && data.materialType === 'electronics' && (
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-700">
-          ⚠️ Note: Electronics with <strong>loose lithium batteries</strong> cannot be shipped internationally.
+          Note: Electronics with <strong>loose lithium batteries</strong> cannot be shipped internationally.
         </div>
       )}
 
       {courierType === 'international' && data.materialType === 'medicine' && (
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-700">
-          ℹ️ Medicine requires valid medical prescription or approval documents for international shipment.
+          Medicine requires valid medical prescription or approval documents for international shipment.
         </div>
       )}
 

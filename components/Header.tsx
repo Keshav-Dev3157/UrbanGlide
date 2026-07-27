@@ -30,15 +30,15 @@ export default function Header() {
       } ${visible ? 'translate-y-0' : '-translate-y-full'}`}
     >
       <div className="section-container">
-        <div className="flex items-center justify-between h-16 md:h-18">
+        <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <a href="#" className="flex items-center gap-2 shrink-0" aria-label="Urban Glide Home">
             <Image
               src="/logo.png"
-              alt="Urban Glide"
-              width={140}
-              height={52}
-              className="h-10 md:h-11 w-auto object-contain"
+              alt="Urban Glide — Packers and Movers"
+              width={205}
+              height={120}
+              className="h-10 md:h-12 w-auto object-contain"
               priority
             />
           </a>

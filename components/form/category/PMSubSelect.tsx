@@ -2,28 +2,29 @@
 
 import { useState } from 'react'
 import { PMType } from '../whatsapp'
+import Icon, { IconName } from '@/components/Icon'
 
 interface PMSubSelectProps {
   onSelect: (pmType: PMType) => void
   onBack: () => void
 }
 
-const options: { id: PMType; emoji: string; title: string; desc: string }[] = [
+const options: { id: PMType; icon: IconName; title: string; desc: string }[] = [
   {
     id: 'house',
-    emoji: '🏠',
+    icon: 'home' as IconName,
     title: 'House Shifting',
     desc: 'Residential moves — apartments, flats & more',
   },
   {
     id: 'office',
-    emoji: '🏢',
+    icon: 'building' as IconName,
     title: 'Office Shifting',
     desc: 'Commercial moves — offices, shops & workspaces',
   },
   {
     id: 'vehicle',
-    emoji: '🚗',
+    icon: 'car' as IconName,
     title: 'Car / Bike Transport',
     desc: 'Safe two-wheeler & four-wheeler relocation',
   },
@@ -57,7 +58,7 @@ export default function PMSubSelect({ onSelect, onBack }: PMSubSelectProps) {
               }`}
             aria-pressed={selected === opt.id}
           >
-            <span className="text-3xl shrink-0">{opt.emoji}</span>
+            <span className="shrink-0"><Icon name={opt.icon} className="w-7 h-7 text-brand-orange" /></span>
             <div className="flex-1 min-w-0">
               <span className={`font-bold text-sm font-heading block ${selected === opt.id ? 'text-brand-orange' : 'text-brand-ink'}`}>
                 {opt.title}

@@ -1,21 +1,23 @@
+import Icon, { IconName } from '@/components/Icon'
+
 const TRUST_POINTS = [
   {
-    emoji: '🏷️',
+    icon: 'tag' as IconName,
     title: 'Transparent, Fixed Pricing',
     desc: 'What we quote is what you pay. No surprise charges at delivery, ever.',
   },
   {
-    emoji: '📍',
+    icon: 'pin' as IconName,
     title: 'GPS-Tracked Moves',
     desc: 'Know exactly where your belongings are at every stage of the move.',
   },
   {
-    emoji: '👷',
+    icon: 'users' as IconName,
     title: 'Trained & Verified Crew',
     desc: 'Background-checked professionals who handle your goods with care.',
   },
   {
-    emoji: '🛡️',
+    icon: 'shield' as IconName,
     title: 'Insurance Coverage',
     desc: 'Your items are protected end-to-end. Move with complete peace of mind.',
   },
@@ -42,7 +44,7 @@ export default function WhyUrbanGlide() {
               className="group flex flex-col gap-4 p-6 rounded-2xl border-2 border-brand-grey-border bg-white hover:border-brand-orange hover:shadow-card transition-all duration-300"
             >
               <div className="w-12 h-12 bg-brand-orange-light rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300">
-                {pt.emoji}
+                <Icon name={pt.icon} className="w-6 h-6 text-brand-orange" />
               </div>
               <div className="space-y-1.5">
                 <h3 className="font-bold text-brand-ink font-heading text-base">{pt.title}</h3>

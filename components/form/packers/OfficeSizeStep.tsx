@@ -2,6 +2,7 @@
 
 import { QuoteFormData } from '../whatsapp'
 import ItemListBuilder from '../shared/ItemListBuilder'
+import Icon, { IconName } from '@/components/Icon'
 
 interface OfficeSizeStepProps {
   data: QuoteFormData
@@ -10,11 +11,11 @@ interface OfficeSizeStepProps {
   onBack: () => void
 }
 
-const sizeOptions = [
-  { id: 'small', label: 'Small', sub: '< 500 sq ft', icon: '🪑' },
-  { id: 'medium', label: 'Medium', sub: '500–1,500 sq ft', icon: '🏢' },
-  { id: 'large', label: 'Large', sub: '1,500–3,000 sq ft', icon: '🏬' },
-  { id: 'xlarge', label: 'Very Large', sub: '3,000+ sq ft', icon: '🏙️' },
+const sizeOptions: { id: string; label: string; sub: string; icon: IconName }[] = [
+  { id: 'small', label: 'Small', sub: '< 500 sq ft', icon: 'building' },
+  { id: 'medium', label: 'Medium', sub: '500–1,500 sq ft', icon: 'building' },
+  { id: 'large', label: 'Large', sub: '1,500–3,000 sq ft', icon: 'building' },
+  { id: 'xlarge', label: 'Very Large', sub: '3,000+ sq ft', icon: 'building' },
 ]
 
 export default function OfficeSizeStep({ data, onChange, onNext, onBack }: OfficeSizeStepProps) {
@@ -43,7 +44,7 @@ export default function OfficeSizeStep({ data, onChange, onNext, onBack }: Offic
                   : 'border-gray-200 bg-white text-brand-ink hover:border-brand-orange/50'
                 }`}
             >
-              <span className="text-2xl">{opt.icon}</span>
+              <span className="text-2xl"><Icon name={opt.icon} className="w-6 h-6 text-brand-orange" /></span>
               <span className="font-bold">{opt.label}</span>
               <span className={`font-normal text-[10px] ${data.officeSize?.startsWith(opt.label) ? 'text-brand-orange/70' : 'text-brand-grey-mid'}`}>
                 {opt.sub}

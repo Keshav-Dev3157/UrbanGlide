@@ -2,28 +2,29 @@
 
 import { useState } from 'react'
 import { Category } from '../whatsapp'
+import Icon, { IconName } from '@/components/Icon'
 
 interface CategorySelectProps {
   onSelect: (category: Category) => void
   onBack: () => void
 }
 
-const options: { id: Category; emoji: string; title: string; desc: string }[] = [
+const options: { id: Category; icon: IconName; title: string; desc: string }[] = [
   {
     id: 'pm',
-    emoji: '📦',
+    icon: 'box' as IconName,
     title: 'Packers & Movers',
     desc: 'House shifting, office moves, car & bike transport',
   },
   {
     id: 'courier',
-    emoji: '📬',
+    icon: 'mail' as IconName,
     title: 'Courier',
     desc: 'Domestic & international parcel delivery',
   },
   {
     id: 'storage',
-    emoji: '🏪',
+    icon: 'store' as IconName,
     title: 'Storage',
     desc: 'Safe short & long-term storage solutions',
   },
@@ -57,7 +58,7 @@ export default function CategorySelect({ onSelect, onBack }: CategorySelectProps
               }`}
             aria-pressed={selected === opt.id}
           >
-            <span className="text-3xl shrink-0">{opt.emoji}</span>
+            <span className="shrink-0"><Icon name={opt.icon} className="w-7 h-7 text-brand-orange" /></span>
             <div className="flex-1 min-w-0">
               <span className={`font-bold text-sm font-heading block ${selected === opt.id ? 'text-brand-orange' : 'text-brand-ink'}`}>
                 {opt.title}

@@ -82,7 +82,7 @@ export default function ShipmentStep({ data, onChange, onNext, onBack }: Shipmen
 
       {data.weight && (
         <div className="bg-orange-50 border border-brand-orange/30 rounded-xl p-3 text-sm font-semibold text-brand-orange text-center">
-          ⚖️ Selected: {data.weight}
+          Selected: {data.weight}
         </div>
       )}
 
